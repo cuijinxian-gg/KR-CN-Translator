@@ -6,72 +6,62 @@
 <title>한중 번역기 (공유)</title>
 <style>
   :root {
-    --bg: #0f1117; --panel: #1a1d27; --border: #2a2f3d;
-    --accent: #6d8bff; --accent-hover: #5a78ee; --text: #e6e8ee;
-    --muted: #8a90a0; --green: #4ec98a; --red: #e2607a; --amber: #e6b450;
+    --bg:#0f1117; --panel:#1a1d27; --border:#2a2f3d; --accent:#6d8bff;
+    --accent-hover:#5a78ee; --text:#e6e8ee; --muted:#8a90a0; --green:#4ec98a; --red:#e2607a; --amber:#e6b450;
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; font-family: -apple-system, "Segoe UI", "Malgun Gothic", "Microsoft YaHei", sans-serif;
-    background: var(--bg); color: var(--text); min-height: 100vh;
-    display: flex; flex-direction: column; align-items: center; padding: 32px 16px 60px;
-  }
-  h1 { font-size: 1.4rem; font-weight: 600; margin: 0 0 4px; }
-  .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 24px; }
-  .card {
-    width: 100%; max-width: 760px; background: var(--panel);
-    border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 20px;
-  }
-  .card h2 { font-size: 1rem; margin: 0 0 14px; font-weight: 600; }
-  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  select, input[type=text], input[type=password] {
-    background: var(--bg); color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 10px 12px; font-size: 0.95rem; font-family: inherit;
-  }
-  select { flex: 1; }
-  .swap { background: var(--bg); border: 1px solid var(--border); color: var(--accent);
-    border-radius: 8px; width: 40px; height: 40px; cursor: pointer; font-size: 1.1rem; flex-shrink: 0; }
-  .swap:hover { border-color: var(--accent); }
-  textarea {
-    width: 100%; min-height: 110px; background: var(--bg); color: var(--text);
-    border: 1px solid var(--border); border-radius: 8px; padding: 14px;
-    font-size: 1rem; resize: vertical; font-family: inherit; line-height: 1.5;
-  }
-  textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent); }
-  button.go { width: 100%; margin-top: 14px; background: var(--accent); color: #fff; border: none;
-    border-radius: 8px; padding: 13px; font-size: 1rem; font-weight: 600; cursor: pointer; }
-  button.go:hover { background: var(--accent-hover); }
-  button.go:disabled { opacity: 0.5; cursor: not-allowed; }
-  .out-label { color: var(--muted); font-size: 0.8rem; margin: 18px 0 6px; }
-  .output { background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
-    padding: 14px; min-height: 60px; font-size: 1rem; line-height: 1.5; white-space: pre-wrap; }
-  .status { margin-top: 12px; font-size: 0.82rem; color: var(--muted); text-align: center; min-height: 18px; }
-  .keyhint { color: var(--muted); font-size: 0.78rem; margin-top: 10px; line-height: 1.5; }
-  .keyhint a { color: var(--accent); }
-  .mem-list { display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow-y: auto; }
-  .mem-item { display: flex; align-items: center; gap: 8px; background: var(--bg);
-    border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 0.92rem; }
-  .mem-item .ko { flex: 1; } .mem-item .arrow { color: var(--muted); }
-  .mem-item .zh { flex: 1; color: var(--green); }
-  .mem-item .note { flex: 1.4; color: var(--amber); font-size: 0.82rem; }
-  .badge { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border); color: var(--muted); }
-  .badge.shared { color: var(--accent); border-color: var(--accent); }
-  .badge.mine { color: var(--green); border-color: var(--green); }
-  .mem-item button { background: none; border: none; color: var(--red); cursor: pointer; font-size: 1rem; padding: 2px 6px; }
-  .mem-empty { color: var(--muted); font-size: 0.85rem; text-align: center; padding: 10px; }
-  .hint { color: var(--muted); font-size: 0.78rem; margin-top: 10px; line-height: 1.5; }
-  .count { color: var(--muted); font-size: 0.8rem; margin-bottom: 8px; }
-  .mem-add { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-  .mem-add input { flex: 1; min-width: 110px; }
-  .mem-add button { background: var(--accent); color: #fff; border: none; border-radius: 8px;
-    padding: 0 16px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
-  details { margin-top: 8px; }
-  summary { cursor: pointer; color: var(--muted); font-size: 0.85rem; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI","Malgun Gothic","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; padding:32px 16px 60px; }
+  h1 { font-size:1.4rem; font-weight:600; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:0.85rem; margin-bottom:24px; }
+  .card { width:100%; max-width:760px; background:var(--panel); border:1px solid var(--border);
+    border-radius:14px; padding:20px; margin-bottom:20px; }
+  .card h2 { font-size:1rem; margin:0 0 14px; font-weight:600; }
+  .row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  select { flex:1; background:var(--bg); color:var(--text); border:1px solid var(--border);
+    border-radius:8px; padding:10px 12px; font-size:0.95rem; font-family:inherit; }
+  .swap { background:var(--bg); border:1px solid var(--border); color:var(--accent);
+    border-radius:8px; width:40px; height:40px; cursor:pointer; font-size:1.1rem; flex-shrink:0; }
+  .swap:hover { border-color:var(--accent); }
+  textarea { width:100%; min-height:110px; background:var(--bg); color:var(--text);
+    border:1px solid var(--border); border-radius:8px; padding:14px; font-size:1rem;
+    resize:vertical; font-family:inherit; line-height:1.5; }
+  textarea:focus, select:focus, input:focus { outline:none; border-color:var(--accent); }
+  button.go { width:100%; margin-top:14px; background:var(--accent); color:#fff; border:none;
+    border-radius:8px; padding:13px; font-size:1rem; font-weight:600; cursor:pointer; }
+  button.go:hover { background:var(--accent-hover); }
+  button.go:disabled { opacity:0.5; cursor:not-allowed; }
+  .out-label { color:var(--muted); font-size:0.8rem; margin:18px 0 6px; }
+  .output { background:var(--bg); border:1px solid var(--border); border-radius:8px;
+    padding:14px; min-height:60px; font-size:1rem; line-height:1.5; white-space:pre-wrap; }
+  .status { margin-top:12px; font-size:0.82rem; color:var(--muted); text-align:center; min-height:18px; }
+  .mem-list { display:flex; flex-direction:column; gap:6px; max-height:300px; overflow-y:auto; }
+  .mem-item { display:flex; align-items:center; gap:8px; background:var(--bg);
+    border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-size:0.92rem; }
+  .mem-item .ko { flex:1; } .mem-item .arrow { color:var(--muted); }
+  .mem-item .zh { flex:1; color:var(--green); }
+  .mem-item .note { flex:1.4; color:var(--amber); font-size:0.82rem; }
+  .badge { font-size:0.7rem; padding:2px 6px; border-radius:4px; border:1px solid var(--border); color:var(--muted); }
+  .badge.shared { color:var(--accent); border-color:var(--accent); }
+  .badge.mine { color:var(--green); border-color:var(--green); }
+  .mem-item button { background:none; border:none; color:var(--red); cursor:pointer; font-size:1rem; padding:2px 6px; }
+  .mem-empty { color:var(--muted); font-size:0.85rem; text-align:center; padding:10px; }
+  .hint { color:var(--muted); font-size:0.78rem; margin-top:10px; line-height:1.5; }
+  .count { color:var(--muted); font-size:0.8rem; margin-bottom:8px; }
+  .mem-add { display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+  .mem-add input { flex:1; min-width:110px; background:var(--bg); color:var(--text);
+    border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-family:inherit; font-size:0.95rem; }
+  .mem-add button { background:var(--accent); color:#fff; border:none; border-radius:8px;
+    padding:0 16px; font-size:0.9rem; font-weight:600; cursor:pointer; }
+  details { margin-top:8px; }
+  summary { cursor:pointer; color:var(--muted); font-size:0.85rem; }
+  code { background:var(--bg); padding:2px 5px; border-radius:4px; }
 </style>
 </head>
 <body>
   <h1>한중 번역기</h1>
-  <div class="sub">공유 단어장이 자동 반영됩니다 · 문맥 인식 번역</div>
+  <div class="sub">공유 단어장 자동 반영 · 문맥 인식 번역 · 키 입력 불필요</div>
 
   <div class="card">
     <div class="row" style="margin-bottom:16px;">
@@ -86,22 +76,12 @@
     <div class="out-label">번역 결과</div>
     <div class="output" id="output"></div>
     <div class="status" id="status"></div>
-
-    <details>
-      <summary>API 키 설정 (관리자 키가 비어 있을 때만 필요)</summary>
-      <div class="row" style="margin-top:10px;">
-        <input type="password" id="apiKey" placeholder="AIza... 개인 키" style="flex:1;">
-        <button id="keySave" style="background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 14px;cursor:pointer;">저장</button>
-      </div>
-      <div class="keyhint" id="keyStatus"></div>
-    </details>
   </div>
 
   <div class="card">
     <h2>📒 단어 메모리</h2>
     <div class="count" id="memCount"></div>
     <div class="mem-list" id="memList"></div>
-
     <details>
       <summary>내 단어 추가하기 (이 브라우저에만 저장 · 나만 적용)</summary>
       <div style="margin-top:10px;">
@@ -120,155 +100,99 @@
   </div>
 
 <script>
-// ===== 관리자 설정 =====
-// 옵션1) 여기에 내 키를 넣으면 사용자들이 키 입력 없이 바로 사용 (단, 공개 링크면 키 노출 위험!)
-// 옵션2) 빈 문자열로 두면 각 사용자가 자기 키를 입력해야 함 (안전)
-const ADMIN_API_KEY = ""; // <-- 신뢰하는 사람끼리만 쓸 거면 여기에 "AIza..." 입력
+// ===== 관리자 설정: 배포한 Worker 주소로 바꾸세요 =====
+const PROXY_URL = "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev";
 
-const MODEL = 'gemini-2.5-flash';
-const ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 const MYMEM_KEY = 'kozh_my_words_v1';
-const APIKEY_KEY = 'kozh_user_apikey_v1';
 const $ = (id) => document.getElementById(id);
-
 let sharedWords = [];
 
-// 공유 단어장 로드 (words.json) — 캐시 무력화로 항상 최신
 async function loadSharedWords() {
   try {
     const res = await fetch('words.json?t=' + Date.now());
-    if (!res.ok) throw new Error('words.json 없음');
+    if (!res.ok) throw 0;
     const data = await res.json();
-    sharedWords = (data.words || []).map(w => ({ ...w, _src: 'shared' }));
-  } catch {
-    sharedWords = [];
-  }
+    sharedWords = (data.words || []).map(w => ({ ...w, _src:'shared' }));
+  } catch { sharedWords = []; }
   renderMem();
 }
-
 function loadMyWords() {
-  try { return (JSON.parse(localStorage.getItem(MYMEM_KEY)) || []).map(w => ({ ...w, _src: 'mine' })); }
+  try { return (JSON.parse(localStorage.getItem(MYMEM_KEY)) || []).map(w => ({ ...w, _src:'mine' })); }
   catch { return []; }
 }
 function saveMyWords(arr) {
-  localStorage.setItem(MYMEM_KEY, JSON.stringify(arr.map(({ ko, zh, note }) => ({ ko, zh, note }))));
+  localStorage.setItem(MYMEM_KEY, JSON.stringify(arr.map(({ko,zh,note}) => ({ko,zh,note}))));
 }
 function allWords() { return sharedWords.concat(loadMyWords()); }
 
 function renderMem() {
   const all = allWords();
-  $('memCount').textContent = `공유 ${sharedWords.length}개 · 내 단어 ${loadMyWords().length}개`;
-  const list = $('memList');
-  list.innerHTML = '';
+  $('memCount').textContent = '공유 ' + sharedWords.length + '개 · 내 단어 ' + loadMyWords().length + '개';
+  const list = $('memList'); list.innerHTML = '';
   if (!all.length) { list.innerHTML = '<div class="mem-empty">등록된 단어가 없습니다.</div>'; return; }
-  all.forEach((m, i) => {
+  all.forEach(m => {
     const row = document.createElement('div');
     row.className = 'mem-item';
     const badge = m._src === 'shared' ? '<span class="badge shared">공유</span>' : '<span class="badge mine">내것</span>';
-    row.innerHTML = `${badge}<span class="ko"></span><span class="arrow">→</span><span class="zh"></span><span class="note"></span>`;
+    row.innerHTML = badge + '<span class="ko"></span><span class="arrow">→</span><span class="zh"></span><span class="note"></span>';
     row.querySelector('.ko').textContent = m.ko;
     row.querySelector('.zh').textContent = m.zh;
     row.querySelector('.note').textContent = m.note || '';
     if (m._src === 'mine') {
-      const del = document.createElement('button');
-      del.textContent = '✕'; del.title = '삭제';
+      const del = document.createElement('button'); del.textContent = '✕'; del.title='삭제';
       del.addEventListener('click', () => {
         const mine = loadMyWords();
-        const idx = mine.findIndex(x => x.ko === m.ko && x.zh === m.zh && (x.note||'') === (m.note||''));
-        if (idx > -1) { mine.splice(idx, 1); saveMyWords(mine); renderMem(); }
+        const idx = mine.findIndex(x => x.ko===m.ko && x.zh===m.zh && (x.note||'')===(m.note||''));
+        if (idx>-1) { mine.splice(idx,1); saveMyWords(mine); renderMem(); }
       });
       row.appendChild(del);
     }
     list.appendChild(row);
   });
 }
-
 $('memAdd').addEventListener('click', () => {
-  const ko = $('memKo').value.trim(), zh = $('memZh').value.trim(), note = $('memNote').value.trim();
-  if (!ko || !zh) { alert('한국어와 중국어를 모두 입력하세요.'); return; }
-  const mine = loadMyWords(); mine.push({ ko, zh, note }); saveMyWords(mine);
-  $('memKo').value = ''; $('memZh').value = ''; $('memNote').value = '';
-  renderMem();
+  const ko=$('memKo').value.trim(), zh=$('memZh').value.trim(), note=$('memNote').value.trim();
+  if (!ko||!zh) { alert('한국어와 중국어를 모두 입력하세요.'); return; }
+  const mine=loadMyWords(); mine.push({ko,zh,note}); saveMyWords(mine);
+  $('memKo').value=''; $('memZh').value=''; $('memNote').value=''; renderMem();
 });
 
-// ===== API 키 =====
-function effectiveKey() { return ADMIN_API_KEY || localStorage.getItem(APIKEY_KEY) || ''; }
-function refreshKeyStatus() {
-  if (ADMIN_API_KEY) { $('keyStatus').innerHTML = '<span style="color:var(--green)">관리자 키가 설정되어 있어 바로 사용 가능합니다.</span>'; return; }
-  const k = localStorage.getItem(APIKEY_KEY);
-  $('keyStatus').innerHTML = k
-    ? `<span style="color:var(--green)">✓ 개인 키 저장됨 (…${k.slice(-4)})</span>`
-    : 'Google AI Studio에서 발급한 키를 입력하세요. <a href="https://aistudio.google.com/apikey" target="_blank">키 발급</a>';
-}
-$('apiKey').value = localStorage.getItem(APIKEY_KEY) || '';
-$('keySave').addEventListener('click', () => {
-  const k = $('apiKey').value.trim();
-  if (!k) { alert('키를 입력하세요.'); return; }
-  localStorage.setItem(APIKEY_KEY, k); refreshKeyStatus();
-});
-refreshKeyStatus();
-
-// ===== 번역 =====
 $('swap').addEventListener('click', () => {
   $('dir').value = $('dir').value === 'ko2zh' ? 'zh2ko' : 'ko2zh';
 });
 
-function buildPrompt(text, toZh) {
-  const src = toZh ? '한국어' : '중국어';
-  const tgt = toZh ? '중국어(간체)' : '한국어';
+function buildGlossary(toZh) {
   const mem = allWords();
-  let glossary = '';
-  if (mem.length) {
-    const lines = mem.map(m => {
-      const a = toZh ? m.ko : m.zh, b = toZh ? m.zh : m.ko;
-      return `- "${a}" → "${b}"${m.note ? ` (메모: ${m.note})` : ''}`;
-    }).join('\n');
-    glossary =
-`\n\n[사용자 지정 용어집]
-아래 대응표를 반드시 반영하되, 기계적으로 1:1 치환하지 말고 문맥과 문법에 맞게 자연스럽게 녹여서 번역하세요.
-조사·어순·활용은 목표 언어에 맞게 조정하고, 메모가 있으면 그 뉘앙스/상황을 고려하세요.
-${lines}`;
-  }
-  return `당신은 ${src}를 ${tgt}로 번역하는 전문 번역가입니다.
-다음 문장을 자연스럽게 ${tgt}로 번역하세요. 설명이나 부연 없이 번역 결과만 출력하세요.${glossary}
-
-[원문]
-${text}`;
+  if (!mem.length) return '';
+  return mem.map(m => {
+    const a = toZh ? m.ko : m.zh, b = toZh ? m.zh : m.ko;
+    return '- "' + a + '" → "' + b + '"' + (m.note ? ' (메모: ' + m.note + ')' : '');
+  }).join('\n');
 }
 
 async function translate() {
   const text = $('input').value.trim();
-  if (!text) { $('output').textContent = ''; return; }
-  const key = effectiveKey();
-  if (!key) { alert('API 키가 필요합니다. 아래 "API 키 설정"을 펼쳐 입력하세요.'); return; }
+  if (!text) { $('output').textContent=''; return; }
   const toZh = $('dir').value === 'ko2zh';
   $('go').disabled = true; $('status').textContent = '번역 중...'; $('output').textContent = '';
   try {
-    const res = await fetch(ENDPOINT, {
+    const res = await fetch(PROXY_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: buildPrompt(text, toZh) }] }],
-        generationConfig: { temperature: 0.3 }
-      })
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, toZh, glossary: buildGlossary(toZh) })
     });
     const data = await res.json();
-    if (!res.ok) throw new Error((data.error && data.error.message) || ('HTTP ' + res.status));
-    const out = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-    $('output').textContent = out || '(번역 결과 없음)';
-    $('status').textContent = mem_count_label();
+    if (data.error) throw new Error(data.error);
+    $('output').textContent = data.translation || '(번역 결과 없음)';
+    const n = allWords().length;
+    $('status').textContent = n ? ('완료 · 용어집 ' + n + '개 참조') : '완료';
   } catch (err) {
     $('status').textContent = '오류: ' + err.message;
   } finally { $('go').disabled = false; }
 }
-function mem_count_label() {
-  const n = allWords().length;
-  return n ? `완료 · 용어집 ${n}개 참조` : '완료';
-}
-
 $('go').addEventListener('click', translate);
 $('input').addEventListener('keydown', (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') translate();
+  if ((e.ctrlKey||e.metaKey) && e.key==='Enter') translate();
 });
 
 loadSharedWords();
