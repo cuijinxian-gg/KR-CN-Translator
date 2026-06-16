@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>단어장 변환 도구 (관리자용)</title>
+<style>
+  :root {
+    --bg:#0f1117; --panel:#1a1d27; --border:#2a2f3d; --accent:#6d8bff;
+    --accent-hover:#5a78ee; --text:#e6e8ee; --muted:#8a90a0; --green:#4ec98a; --red:#e2607a;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI","Malgun Gothic","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column;
+    align-items:center; padding:32px 16px 60px; }
+  h1 { font-size:1.3rem; font-weight:600; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:0.85rem; margin-bottom:24px; max-width:640px; text-align:center; line-height:1.5; }
+  .card { width:100%; max-width:760px; background:var(--panel); border:1px solid var(--border);
+    border-radius:14px; padding:20px; margin-bottom:20px; }
+  .card h2 { font-size:1rem; margin:0 0 12px; font-weight:600; }
+  textarea { width:100%; min-height:180px; background:var(--bg); color:var(--text);
+    border:1px solid var(--border); border-radius:8px; padding:14px; font-size:0.95rem;
+    resize:vertical; font-family:ui-monospace,Menlo,Consolas,monospace; line-height:1.5; }
+  textarea:focus { outline:none; border-color:var(--accent); }
+  .opts { display:flex; gap:16px; align-items:center; margin:12px 0; flex-wrap:wrap; font-size:0.9rem; color:var(--muted); }
+  .opts label { display:flex; gap:6px; align-items:center; cursor:pointer; }
+  button { background:var(--accent); color:#fff; border:none; border-radius:8px;
+    padding:11px 18px; font-size:0.95rem; font-weight:600; cursor:pointer; }
+  button:hover { background:var(--accent-hover); }
+  button.sec { background:var(--bg); border:1px solid var(--border); color:var(--text); }
+  .btns { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .out { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:14px;
+    font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.85rem; white-space:pre-wrap;
+    max-height:340px; overflow:auto; line-height:1.45; }
+  .status { font-size:0.85rem; color:var(--muted); margin-top:10px; min-height:18px; }
+  .ok { color:var(--green); } .err { color:var(--red); }
+  .hint { color:var(--muted); font-size:0.8rem; line-height:1.55; margin-top:10px; }
+  code { background:var(--bg); padding:2px 5px; border-radius:4px; }
+  ol { padding-left:1.2em; line-height:1.7; }
+</style>
+</head>
+<body>
+  <h1>📥 단어장 변환 도구</h1>
+  <div class="sub">엑셀에서 <b>한국어 / 중국어 / 비고</b> 세 열을 복사해 붙여넣으면<br><code>words.json</code> 내용을 만들어 줍니다. (관리자 전용 · 배포 안 해도 됨)</div>
+
+  <div class="card">
+    <h2>1. 엑셀 데이터 붙여넣기</h2>
+    <textarea id="paste" placeholder="안녕하세요	你好	일반적인 인사&#10;감사합니다	谢谢&#10;납기	交期	무역/제조 맥락의 '납품 기한'"></textarea>
+    <div class="opts">
+      <span>열 순서:</span>
+      <label><input type="radio" name="order" value="ko-zh" checked> 한국어 → 중국어 → 비고</label>
+      <label><input type="radio" name="order" value="zh-ko"> 중국어 → 한국어 → 비고</label>
+    </div>
+    <div class="btns">
+      <button id="convert">변환하기</button>
+      <button class="sec" id="clear">지우기</button>
+    </div>
+    <div class="status" id="status1"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. 결과 (words.json 내용)</h2>
+    <div class="out" id="out">변환하면 여기에 결과가 나옵니다.</div>
+    <div class="btns">
+      <button id="copy">📋 전체 복사</button>
+      <button class="sec" id="download">⬇ words.json 다운로드</button>
+    </div>
+    <div class="status" id="status2"></div>
+  </div>
+
+  <div class="card">
+    <h2>3. 깃허브에 적용하는 법</h2>
+    <ol>
+      <li>위 "전체 복사" 클릭</li>
+      <li>깃허브 저장소에서 <code>words.json</code> 파일 열기 → 연필(Edit) 아이콘</li>
+      <li>기존 내용을 모두 지우고 복사한 내용을 붙여넣기</li>
+      <li><b>Commit changes</b> 클릭</li>
+      <li>잠시 뒤 번역기 링크를 새로고침하면 모두에게 반영됨</li>
+    </ol>
+    <div class="hint">
+      비고(3번째 열)는 <code>note</code>로 저장되어, 번역할 때 Gemini가 그 단어의 뉘앙스·사용 상황을 고려하도록 함께 전달됩니다.
+      비고는 비워도 됩니다. 탭 또는 쉼표로 구분된 줄을 자동 인식합니다.
+    </div>
+  </div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+function parseLines(text, order) {
+  const words = [];
+  let skipped = 0;
+  text.split(/\r?\n/).forEach(line => {
+    if (!line.trim()) return;
+    let cells = line.includes('\t') ? line.split('\t') : line.split(',');
+    cells = cells.map(c => c.trim());
+    let ko, zh, note;
+    if (order === 'ko-zh') { [ko, zh, note] = cells; }
+    else { [zh, ko, note] = cells; }
+    if (ko && zh) words.push({ ko, zh, note: note || '' });
+    else skipped++;
+  });
+  return { words, skipped };
+}
+
+function todayStr() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+}
+
+let lastJson = '';
+
+$('convert').addEventListener('click', () => {
+  const order = document.querySelector('input[name=order]:checked').value;
+  const { words, skipped } = parseLines($('paste').value, order);
+  if (!words.length) {
+    $('status1').innerHTML = '<span class="err">인식된 단어가 없습니다. 한국어[탭]중국어 형식인지 확인하세요.</span>';
+    return;
+  }
+  const obj = { version: 1, updated: todayStr(), words };
+  lastJson = JSON.stringify(obj, null, 2);
+  $('out').textContent = lastJson;
+  $('status1').innerHTML = `<span class="ok">✓ ${words.length}개 변환 완료${skipped ? ` (건너뜀 ${skipped}줄)` : ''}</span>`;
+  $('status2').textContent = '';
+});
+
+$('clear').addEventListener('click', () => {
+  $('paste').value = ''; $('out').textContent = '변환하면 여기에 결과가 나옵니다.';
+  lastJson = ''; $('status1').textContent = ''; $('status2').textContent = '';
+});
+
+$('copy').addEventListener('click', async () => {
+  if (!lastJson) { $('status2').innerHTML = '<span class="err">먼저 변환하세요.</span>'; return; }
+  try { await navigator.clipboard.writeText(lastJson); $('status2').innerHTML = '<span class="ok">✓ 복사됨. 깃허브 words.json에 붙여넣으세요.</span>'; }
+  catch { $('status2').innerHTML = '<span class="err">복사 실패 — 결과를 직접 선택해 복사하세요.</span>'; }
+});
+
+$('download').addEventListener('click', () => {
+  if (!lastJson) { $('status2').innerHTML = '<span class="err">먼저 변환하세요.</span>'; return; }
+  const blob = new Blob([lastJson], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'words.json'; a.click();
+  URL.revokeObjectURL(a.href);
+  $('status2').innerHTML = '<span class="ok">✓ words.json 다운로드됨.</span>';
+});
+</script>
+</body>
+</html>
