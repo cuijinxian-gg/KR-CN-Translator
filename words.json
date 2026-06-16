@@ -1086,6 +1086,11 @@
       "ko": "SPSkillData / 스킬에디터",
       "zh": "技能编辑器 (GE)",
       "note": "* General Editer"
+    },
+    {
+      "ko": "디졸브",
+      "zh": "溶解 (Dissolve)",
+      "note": ""
     }
   ]
 }
